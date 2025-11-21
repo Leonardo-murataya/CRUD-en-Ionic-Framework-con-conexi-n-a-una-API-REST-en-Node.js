@@ -1,0 +1,95 @@
+<ion-header [translucent]="true">
+  <ion-toolbar>
+    <ion-title>
+      Gestión de Usuarios
+    </ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+  <ion-grid>
+    <ion-row>
+      <ion-col size-md="6" offset-md="3">
+        <ion-card>
+          <ion-card-header>
+            <ion-card-title>{{ editando ? 'Editar Usuario' : 'Nuevo Usuario' }}</ion-card-title>
+          </ion-card-header>
+          <ion-card-content>
+            <form [formGroup]="usuarioForm" (ngSubmit)="onSubmit()">
+              <ion-item>
+                <ion-label position="floating">Nombre</ion-label>
+                <ion-input type="text" formControlName="nombre"></ion-input>
+              </ion-item>
+              <ion-note color="danger"
+                *ngIf="usuarioForm.get('nombre')?.touched && usuarioForm.get('nombre')?.errors?.['required']">
+                El nombre es requerido
+              </ion-note>
+              <ion-note color="danger"
+                *ngIf="usuarioForm.get('nombre')?.touched && usuarioForm.get('nombre')?.errors?.['minlength']">
+                El nombre debe tener al menos 3 caracteres
+              </ion-note>
+
+              <ion-item>
+                <ion-label position="floating">Usuario</ion-label>
+                <ion-input type="text" formControlName="usuario"></ion-input>
+              </ion-item>
+              <ion-note color="danger"
+                *ngIf="usuarioForm.get('usuario')?.touched && usuarioForm.get('usuario')?.errors?.['required']">
+                El usuario es requerido
+              </ion-note>
+              <ion-note color="danger"
+                *ngIf="usuarioForm.get('usuario')?.touched && usuarioForm.get('usuario')?.errors?.['minlength']">
+                El usuario debe tener al menos 4 caracteres
+              </ion-note>
+
+              <ion-item>
+                <ion-label position="floating">Contraseña</ion-label>
+                <ion-input type="password" formControlName="contrasena"></ion-input>
+              </ion-item>
+              <ion-note color="danger"
+                *ngIf="usuarioForm.get('contrasena')?.touched && usuarioForm.get('contrasena')?.errors?.['required']">
+                La contraseña es requerida
+              </ion-note>
+              <ion-note color="danger"
+                *ngIf="usuarioForm.get('contrasena')?.touched && usuarioForm.get('contrasena')?.errors?.['minlength']">
+                La contraseña debe tener al menos 6 caracteres
+              </ion-note>
+
+              <ion-button expand="block" type="submit" [disabled]="!usuarioForm.valid" class="ion-margin-top">
+                {{ editando ? 'Actualizar' : 'Agregar' }}
+              </ion-button>
+
+              <ion-button *ngIf="editando" expand="block" color="medium" (click)="resetForm()" class="ion-margin-top">
+                Cancelar
+              </ion-button>
+            </form>
+          </ion-card-content>
+        </ion-card>
+
+        <ion-card>
+          <ion-card-header>
+            <ion-card-title>Lista de Usuarios</ion-card-title>
+          </ion-card-header>
+          <ion-card-content>
+            <ion-list>
+              <ion-item *ngFor="let usuario of usuarios">
+                <ion-label>
+                  <h2>{{ usuario.nombre }}</h2>
+                  <p>Usuario: {{ usuario.usuario }}</p>
+                </ion-label>
+                <ion-buttons slot="end">
+                  <ion-button color="primary" (click)="editarUsuario(usuario)">
+                    <ion-icon name="create-outline"></ion-icon>
+                  </ion-button>
+                  <ion-button color="danger" (click)="eliminarUsuario(usuario.id!)">
+                    <ion-icon name="trash-outline"></ion-icon>
+                  </ion-button>
+                </ion-buttons>
+              </ion-item>
+            </ion-list>
+          </ion-card-content>
+        </ion-card>
+      </ion-col>
+    </ion-row>
+  </ion-grid>
+</ion-content>
